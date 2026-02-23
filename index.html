@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contatos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        .form-container {
+            margin: 20px 0;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Agenda de Contatos</h2>
+
+        <!-- Campo de filtro -->
+        <label for="filter">Filtrar contatos:</label>
+        <input type="text" id="filter" placeholder="Digite o nome para filtrar" onkeyup="filterContacts()">
+        <br>
+
+        <!-- Formulário de cadastro -->
+        <label for="name">Nome:</label>
+        <input type="text" id="name" placeholder="Nome do contato" required>
+        <br>
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="E-mail do contato" required>
+        <br>
+        <label for="phone">Telefone:</label>
+        <input type="text" id="phone" placeholder="Telefone do contato" required>
+        <br>
+        <button onclick="addContact()">Cadastrar Contato</button>
+
+        <!-- Total de contatos -->
+        <h3>Total de contatos: <span id="total-count">0</span></h3>
+    </div>
+
+    <!-- Tabela de contatos -->
+    <table id="contacts-table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Dados dinâmicos dos contatos irão aqui -->
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
